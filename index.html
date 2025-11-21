@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Guru AI • CBSE Topper Banayega 🧘‍♂️</title>
     <meta name="description" content="Free AI Teacher for CBSE Class 6-12 • Hindi + English • Instant Doubts Solved" />
-    
+
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
-    
+
     <!-- Marked & KaTeX -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
@@ -24,7 +24,7 @@
             --text: #1e1e1e;
             --text-light: #666;
             --border: #e5e5e5;
-            --shadow: 0 8px 32px rgba(0,0,0,0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
         }
         [data-theme="dark"] {
             --bg: #0f0f0f;
@@ -48,7 +48,7 @@
             border-bottom: 1px solid var(--border);
             padding: 1rem 2rem;
             text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
             position: relative;
             z-index: 10;
         }
@@ -66,61 +66,17 @@
             padding: 2rem;
             max-width: 800px;
             margin: 0 auto;
-            width: 100%;
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
         }
-        .welcome {
-            text-align: center;
-            margin-top: 10vh;
-            animation: fadeIn 1s ease;
-        }
-        .welcome h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-        .welcome p {
-            font-size: 1.3rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto 3rem;
-        }
-        .message {
-            display: flex;
-            gap: 1rem;
-            animation: fadeIn 0.5s ease;
-        }
-        .user .content { background: var(--primary); color: white; margin-left: auto; }
-        .guru .content { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
-        .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-        .user .avatar { background: #333; }
-        .content {
-            max-width: 80%;
-            padding: 1rem 1.5rem;
-            border-radius: 1.5rem;
-            border-bottom-left-radius: 0.5rem;
-            border-bottom-right-radius: 0.5rem;
-        }
-        .user .content { border-bottom-right-radius: 0.5rem; border-bottom-left-radius: 1.5rem; }
-        .guru .content { border-bottom-left-radius: 0.5rem; }
+        .welcome { text-align: center; margin-top: 10vh; animation: fadeIn 1s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
         .input-area {
             padding: 1.5rem 2rem;
             background: var(--surface);
             border-top: 1px solid var(--border);
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
         }
         .input-wrapper {
             max-width: 800px;
@@ -132,7 +88,6 @@
             padding: 0.8rem 1.5rem;
             border: 2px solid var(--border);
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
         .input-wrapper:focus-within {
             border-color: var(--primary);
@@ -159,125 +114,29 @@
             margin-left: 1rem;
             transition: all 0.2s ease;
         }
-        .send-btn:hover { background: var(--primary-light); transform: scale(1.1); }
-        .send-btn:disabled { background: #aaa; cursor: not-allowed; transform: none; }
-        .typing { opacity: 0.7; font-style: italic; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-        @media (max-width: 768px) {
-            .welcome h1 { font-size: 2.5rem; }
-            .content { max-width: 90%; }
-        }
+        .send-btn:disabled { background: #aaa; }
     </style>
 </head>
 <body>
     <header>
-        <div class="logo">Guru AI 🧘‍♂️</div>
+        <div class="logo" aria-label="Guru AI Logo">Guru AI 🧘‍♂️</div>
     </header>
 
     <div class="messages" id="messages">
         <div class="welcome">
             <h1>Namaste! <i class="fa-solid fa-hands-praying"></i></h1>
-            <p>Main Guru hoon — tumhara personal AI teacher!<br>Class 6 se 12 tak CBSE, Hindi + English mein full explanation dunga with equations, motivation aur pyar ❤️</p>
+            <p>Your personal AI teacher! <br> Class 6–12: CBSE, Hindi, English.</p>
         </div>
     </div>
 
     <div class="input-area">
         <div class="input-wrapper">
-            <textarea id="userInput" placeholder="Yahan apna doubt poocho... (Enter to send)" rows="1"></textarea>
-            <button class="send-btn" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+            <textarea id="userInput" placeholder="Ask your question... (Press Enter)" rows="1"></textarea>
+            <button class="send-btn" id="sendBtn" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
     </div>
 
     <script>
         const messagesDiv = document.getElementById('messages');
         const input = document.getElementById('userInput');
-        const sendBtn = document.getElementById('sendBtn');
-
-        // Auto resize
-        input.addEventListener('input', () => {
-            input.style.height = 'auto';
-            input.style.height = input.scrollHeight + 'px';
-        });
-
-        // Remove welcome on first message
-        function removeWelcome() {
-            const welcome = document.querySelector('.welcome');
-            if (welcome) welcome.remove();
-        }
-
-        // Add message
-        function addMessage(text, sender) {
-            removeWelcome();
-            const div = document.createElement('div');
-            div.className = `message ${sender}`;
-            div.innerHTML = `
-                <div class="avatar">${sender === 'user' ? 'Y' : 'G'}</div>
-                <div class="content">${marked.parse(text)}</div>
-            `;
-            messagesDiv.appendChild(div);
-
-            // Render math
-            renderMathInElement(div.querySelector('.content'), {
-                delimiters: [
-                    {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false},
-                    {left: '\\(', right: '\\)', display: false},
-                    {left: '\\[', right: '\\]', display: true}
-                ],
-                throwOnError: false
-            });
-
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-            return div;
-        }
-
-        // Send message
-        async function send() {
-            const msg = input.value.trim();
-            if (!msg) return;
-
-            addMessage(msg, 'user');
-            input.value = '';
-            input.style.height = 'auto';
-            sendBtn.disabled = true;
-
-            const typing = addMessage('Guru soch raha hai... <i class="fa-solid fa-brain"></i>', 'guru');
-            typing.classList.add('typing');
-
-            try {
-                const res = await fetch('https://guru-ect6.onrender.com/guru', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: msg,
-                        standard: "12",   // Change to "10", "11", "12"
-                        subject: "General"
-                    })
-                });
-
-                const data = await res.json();
-                typing.remove();
-                addMessage(data.reply || "Sorry bhai, kuch gadbad ho gayi!", 'guru');
-
-            } catch (err) {
-                typing.remove();
-                addMessage("Internet issue hai ya server so raha hai... refresh karo! 😅", 'guru');
-            } finally {
-                sendBtn.disabled = false;
-                input.focus();
-            }
-        }
-
-        // Events
-        sendBtn.addEventListener('click', send);
-        input.addEventListener('keydown', e => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                send();
-            }
-        });
-
-        input.focus();
-    </script>
-</body>
-</html>
+        const sendBtn = document.getElementBy
